@@ -143,7 +143,7 @@ buy still executed.
 ### Loop D · balance too small, skipped on-chain · latency 2 s
 
 - Price post ($1,480.00): 0x20238ba9285fe370d8d04e8602915090f748db04a2e552dff9fadf10100e8f71
-- Reactive (Lasna): 0xf86b91d6d960d552b6f027ad14f950e5cfe5c57723ac3e8f8ef8ef1ba11600ef016
+- Reactive (Lasna): 0xf86b91d6d960d552b6f027ad14f950e5cfe5c57723ac3e8f8ef1ba11600ef016
 - Callback: 0x1897483bf3104162ccab75f190f85cd277722367019b0359bb290b3892465212
 - Outcome: `PurchaseSkipped`, reason "insufficient balance" (the manual
   strategy asked for 0.0005 ETH against a remaining balance of

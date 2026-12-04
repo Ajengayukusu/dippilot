@@ -11,3 +11,7 @@ qa/
 
 # OS
 .DS_Store
+
+video/
+demo-video.mp4
+qa/

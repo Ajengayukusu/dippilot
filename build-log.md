@@ -270,3 +270,29 @@ activity alone, and no DipPilot asset was affected.
   final_state.py (read-only state dump), common_dp.py (helpers)
 - logs/: agent decision records, agent run logs, loops.json (loop evidence)
 - deployment.json: addresses, txs, funding, loops, Sourcify results
+
+## Phase 2, publication (4 Dec 2026)
+
+- Dashboard built in docs/index.html (editorial broadsheet identity, see
+  design-history.md), reads all state live from Base Sepolia. Playwright QA
+  at 390x844, 768x1024, 1440x900: zero console errors, rendered values
+  matched a fresh on-chain read exactly. Screenshots in qa/.
+- Public repo published: https://github.com/Ajengayukusu/dippilot via the
+  Git Data API (gh_push.py), tree identical to the local commit. GitHub
+  Pages enabled (source main /docs); build status "built" for the publish
+  commit. The sandbox proxy cannot render github.io, so the live Pages
+  render was verified on the byte-identical local copy.
+- Demo video produced locally: demo-video.mp4, 118.83 s, 1920x1080,
+  en-US-AvaNeural at +13 percent, small burned captions (BillPilot v3
+  style). Scenes: title card, the real agent run 1 log, the live dashboard,
+  proof cards for the Loop A, B, and C callbacks generated from live
+  Blockscout API records, an offline-enforcement card for Loop C, end card.
+  Frame-by-frame QA passed after three blank card scenes (webfont hang
+  through the proxy) were rebuilt on local font stacks and re-recorded.
+- BUIDL text pack in buidl-texts.md (not submitted; awaiting Ajeng's
+  approval of the exact texts).
+- Claims check in claims-check.md. It caught and fixed: loop hashes in
+  buidl-texts.md that had been transcribed from a summary instead of
+  logs/loops.json (regenerated from the file, re-audited to zero
+  mismatches), and a duplicated character pair in the Loop D reactive hash
+  in README.md and docs/index.html.
