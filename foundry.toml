@@ -1,0 +1,15 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+solc = "0.8.29"
+optimizer = true
+optimizer_runs = 200
+remappings = [
+    "@reactive/=lib/reactive-lib-omni/",
+    "forge-std/=lib/forge-std/src/",
+]
+
+# DipPilot - Reactive Omni Buildathon ("Reactive Meets AI")
+# Base Sepolia (84532): DipVault + PriceFeed + DipExecutor
+# Reactive Lasna (5318007): DipPilotReactive

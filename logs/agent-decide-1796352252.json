@@ -1,0 +1,24 @@
+{
+  "ts": "2026-12-04T02:44:11Z",
+  "price_usd": 1592.55,
+  "change_24h_pct": -4.061519106568751,
+  "source": "llm",
+  "model": "~recursive/flint-latest:free",
+  "previous_onchain_strategy": {
+    "trigger_usd_cents": 0,
+    "buy_amount_wei": 0,
+    "updated_at": 0,
+    "rationale": ""
+  },
+  "raw_decision": {
+    "action": "set_strategy",
+    "trigger_usd": 1500,
+    "buy_amount_eth": 0.00012,
+    "rationale": "Set a buy trigger at 1500 dollars to enter on a dip using the available vault balance."
+  },
+  "action_taken": "set_strategy",
+  "set_strategy_tx": "0xba60c1cb8c1e23c6f6978a83cc6e05f7c585813c1cb0565c40b39a6926e80020",
+  "trigger_usd_cents": 150000,
+  "buy_amount_eth": 0.00012,
+  "rationale_onchain": "Set a buy trigger at 1500 dollars to enter on a dip using the available vault balance."
+}

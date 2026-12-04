@@ -1,0 +1,247 @@
+{
+  "project": "DipPilot",
+  "contracts": {
+    "DipVault": {
+      "chain": "Base Sepolia",
+      "chainId": 84532,
+      "address": "0xc6F159313b0bDd20a0d3a8FE298c1786CDfab8b6",
+      "deploy_tx": "0x1e7bf25ff2b5969cd9e857062c7e3295c4dfca109498395ab29e5698e8d3c2b0",
+      "deploy_gas": 1121064
+    },
+    "PriceFeed": {
+      "chain": "Base Sepolia",
+      "chainId": 84532,
+      "address": "0x84363681f91b95448F98c5646AbeF8d19888c5Ca",
+      "deploy_tx": "0x80a6e038f65c9ac2e7929cc9c8b7a3da9f67f4eb2fbcc9b30030b4bb52510eba",
+      "deploy_gas": 169354
+    },
+    "DipPilotReactive": {
+      "chain": "Reactive Lasna",
+      "chainId": 5318007,
+      "address": "0xa47e6C620EF4FAAFb4ec2f0499ca39F682FbF76b",
+      "deploy_tx": "0x375f61ff6126f69c7ef2a303129240194e55e7b4c96b2d7e747fc5433b0170bd",
+      "deploy_gas": 590700,
+      "constructor_value_lreact": "0.005"
+    },
+    "DipExecutor": {
+      "chain": "Base Sepolia",
+      "chainId": 84532,
+      "address": "0x0f933ac6b7A43339C7DC5cCf3373C189842dF8E7",
+      "deploy_tx": "0xf9665d9fbb7618ea433633a6effde50495466f660551c726f047937e572258a9",
+      "deploy_gas": 386523,
+      "callback_proxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585"
+    }
+  },
+  "steps": {
+    "bridge": {
+      "tx": "0x277f4db28dc88e1c0be42e00bdc4f950a26e34c0df1455a604991364c8937764",
+      "eth": "0.002",
+      "from_chain": "Ethereum Sepolia",
+      "to_chain": "Base Sepolia",
+      "bridge": "0xfd0Bf71F60660E2f608ed56e1659C450eB113120"
+    },
+    "faucet": {
+      "tx": "0x50d669134a427d2345e22e7d738a48ff773280c6e1ba56bf64c7e71e493d07f8",
+      "sent_eth": "0.0014",
+      "expected_lreact": "0.14",
+      "faucet": "0x2afaFD298b23b62760711756088F75B7409f5967",
+      "lasna_balance_after": "0.1403024"
+    },
+    "setExecutor": {
+      "tx": "0x6ad144917ccc012c48f0db659f124846a50531ec1a46a5d01eac032d7eee336b"
+    },
+    "setRecipient": {
+      "tx": "0xba5e2df7e0c9dad7178a08cac23e91e3154148b08279dd9182f32a43f062c2e8"
+    },
+    "fundReactive": {
+      "tx": "0xfa5cb1475be7f94f53662162db69311d8417eed74296454db146a1cc9aa82941",
+      "lreact": "0.045"
+    },
+    "fundExecutor": {
+      "tx": "0xd228d8e1cf4d22ad1cfe74480c43cd5e4dc884004cec56689200ff149ec4a1c6",
+      "eth": "0.00005"
+    },
+    "topupAfterLoops": {
+      "tx": "0xecadf74e4762202be15b140b5701b3c6c7961959676e155d801800240d880478",
+      "lreact": "0.02",
+      "note": "Clears debt accrued by the 4th loop: 4 loops x 0.0127312 lREACT exceeded the initial 0.05 coverage."
+    },
+    "topupFinal": {
+      "tx": "0xcf587d97ca85919500a3182fafd84f06a97b20e93aa3c2101d06a2ea833561df",
+      "lreact": "0.005"
+    }
+  },
+  "deployer": "0x755A0Cc89D400c1A08B2549c0CF8b72792E8864A",
+  "post_deploy_state": {
+    "reactive_debt_wei": 0,
+    "reactive_reserves_wei": 45000000000000000,
+    "reactive_balance_wei": 5000000000000000,
+    "reactive_coverage_wei": 50000000000000000,
+    "executor_debt_wei": 0,
+    "executor_reserves_wei": 50000000000000,
+    "wallet_base_eth": "0.001787303224526615",
+    "wallet_lasna_lreact": "0.021543",
+    "checked_at": "2026-12-04T02:42:03Z"
+  },
+  "loops": [
+    {
+      "outcome": "PurchaseSkipped",
+      "price_post_tx": "0x4ea06e6e85cbe4c92aa72d49bc3e98cc23df088a850deffe78531f724021e5ec",
+      "price_post_block": 67151969,
+      "price_post_timestamp": 1796352262,
+      "reactive": {
+        "tx": "0x9b8a920eebe7f5007db966606725cfb6fd12a0ad7143a2eccddf9422b363ba41",
+        "block": 9900993,
+        "timestamp": 1796352261
+      },
+      "callback_tx": "0xd783792ea6e5f880030a27c4fe28bf50f3c7459f749b0784c69fda36a9a07823",
+      "callback_block": 67151973,
+      "callback_timestamp": 1796352263,
+      "latency_seconds_block_ts": 1,
+      "event_args": {
+        "user": "0x755A0Cc89D400c1A08B2549c0CF8b72792E8864A",
+        "priceUsdCents": "156000",
+        "reason": "price above trigger"
+      },
+      "label": "Loop A",
+      "posted_price_cents": 156000,
+      "recorded_at": "2026-12-04T02:44:36Z"
+    },
+    {
+      "outcome": "PurchaseMade",
+      "price_post_tx": "0xb28cfcf0863338a9d4e660909916ea7045ec894345b123fc4b7281f00e56dd47",
+      "price_post_block": 67152241,
+      "price_post_timestamp": 1796352317,
+      "reactive": {
+        "tx": "0xb21dde08d61b68ce4bf9761d040c2c2f1ec3311b33cf451f1de59387038ceba1",
+        "block": 9901044,
+        "timestamp": 1796352316
+      },
+      "callback_tx": "0x3a8e4b02df2098115a135bd49fb488b2042a73001663b102bc9efce2faa10485",
+      "callback_block": 67152245,
+      "callback_timestamp": 1796352317,
+      "latency_seconds_block_ts": 0,
+      "event_args": {
+        "user": "0x755A0Cc89D400c1A08B2549c0CF8b72792E8864A",
+        "priceUsdCents": "149000",
+        "amountWei": "120000000000000",
+        "dipId": "2"
+      },
+      "label": "Loop B",
+      "posted_price_cents": 149000,
+      "recorded_at": "2026-12-04T02:45:30Z"
+    },
+    {
+      "outcome": "PurchaseMade",
+      "price_post_tx": "0xd6bde8083f437da7c7b5aa4745de4f8ee143b1a659a6c87344d715226b09130c",
+      "price_post_block": 67152621,
+      "price_post_timestamp": 1796352393,
+      "reactive": {
+        "tx": "0x074922d47410cbdd8afd03109c5f8c9c6c6cd63749557fa2667659eb42517ed3",
+        "block": 9901114,
+        "timestamp": 1796352393
+      },
+      "callback_tx": "0xbe82f9a5bccfb3f4ae9076ba4ade6d1d655bcb602071e15b5dfbd31abfb8cba1",
+      "callback_block": 67152633,
+      "callback_timestamp": 1796352395,
+      "latency_seconds_block_ts": 2,
+      "event_args": {
+        "user": "0x755A0Cc89D400c1A08B2549c0CF8b72792E8864A",
+        "priceUsdCents": "147500",
+        "amountWei": "120000000000000",
+        "dipId": "3"
+      },
+      "label": "Loop C",
+      "posted_price_cents": 147500,
+      "recorded_at": "2026-12-04T02:46:46Z"
+    },
+    {
+      "outcome": "PurchaseSkipped",
+      "price_post_tx": "0x20238ba9285fe370d8d04e8602915090f748db04a2e552dff9fadf10100e8f71",
+      "price_post_block": 67152747,
+      "price_post_timestamp": 1796352418,
+      "reactive": {
+        "tx": "0xf86b91d6d960d552b6f027ad14f950e5cfe5c57723ac3e8f8ef1ba11600ef016",
+        "block": 9901137,
+        "timestamp": 1796352419
+      },
+      "callback_tx": "0x1897483bf3104162ccab75f190f85cd277722367019b0359bb290b3892465212",
+      "callback_block": 67152760,
+      "callback_timestamp": 1796352420,
+      "latency_seconds_block_ts": 2,
+      "event_args": {
+        "user": "0x755A0Cc89D400c1A08B2549c0CF8b72792E8864A",
+        "priceUsdCents": "148000",
+        "reason": "insufficient balance"
+      },
+      "label": "Loop D",
+      "posted_price_cents": 148000,
+      "recorded_at": "2026-12-04T02:47:11Z"
+    }
+  ],
+  "sourcify": {
+    "DipVault": {
+      "chainId": 84532,
+      "match": "exact_match (creation + runtime)",
+      "url": "https://repo.sourcify.dev/contracts/full_match/84532/0xc6F159313b0bDd20a0d3a8FE298c1786CDfab8b6/"
+    },
+    "PriceFeed": {
+      "chainId": 84532,
+      "match": "exact_match (creation + runtime)",
+      "url": "https://repo.sourcify.dev/contracts/full_match/84532/0x84363681f91b95448F98c5646AbeF8d19888c5Ca/"
+    },
+    "DipExecutor": {
+      "chainId": 84532,
+      "match": "exact_match (creation + runtime)",
+      "url": "https://repo.sourcify.dev/contracts/full_match/84532/0x0f933ac6b7A43339C7DC5cCf3373C189842dF8E7/"
+    },
+    "DipPilotReactive": {
+      "chainId": 5318007,
+      "match": "exact_match (creation + runtime)",
+      "url": "https://repo.sourcify.dev/contracts/full_match/5318007/0xa47e6C620EF4FAAFb4ec2f0499ca39F682FbF76b/"
+    }
+  },
+  "strategy_writes": [
+    {
+      "run": 1,
+      "source": "llm",
+      "model": "~recursive/flint-latest:free",
+      "tx": "0xba60c1cb8c1e23c6f6978a83cc6e05f7c585813c1cb0565c40b39a6926e80020",
+      "trigger_usd_cents": 150000,
+      "buy_amount_eth": "0.00012",
+      "rationale": "Set a buy trigger at 1500 dollars to enter on a dip using the available vault balance."
+    },
+    {
+      "run": 2,
+      "source": "llm",
+      "model": "~recursive/flint-latest:free",
+      "tx": "0xf765f6dc5c07c2bcf0da720af787ace660e25fcd0c031be2d780207417639466",
+      "trigger_usd_cents": 150000,
+      "buy_amount_eth": "0.00012",
+      "note": "Loop C setup: agent exited at 2026-12-04 02:46:23 UTC before the tick was posted by the plain script."
+    },
+    {
+      "run": "manual-D",
+      "source": "manual override",
+      "tx": "0xb66ae942a7c92887df0cc40715bab9250bac3817465dea30a04ec496ac11ab49",
+      "trigger_usd_cents": 150000,
+      "buy_amount_eth": "0.0005",
+      "note": "Loop D setup: amount above remaining balance to prove the insufficient-balance skip."
+    },
+    {
+      "run": 3,
+      "source": "llm",
+      "model": "~recursive/flint-latest:free",
+      "tx": "0x30a5a352520c68c58c190ef1002ef94098a9423352ba4f750d27f2a241e1ba54",
+      "trigger_usd_cents": 151162,
+      "buy_amount_eth": "0.000048",
+      "rationale": "Set trigger at 95 percent of current price and use the available vault balance for the buy amount.",
+      "note": "Final on-chain strategy at end of Phase 1."
+    }
+  ],
+  "vault_deposit": {
+    "tx": "0x26969eb675ab7347b60117e23ae9acfa0060cb5e7c2fdd14f0c82082809969f0",
+    "eth": "0.0003"
+  },
+  "shared_wallet_note": "During this run, other transactions from the same project wallet that are NOT part of DipPilot were observed on Base Sepolia (faucet requests of 0.0012 and 0.0006 ETH, extra contract deployments, a 0.0005 ETH depositTo to the callback proxy, a vault-like contract 0x2c444D58 with setCap/setExecutor calls, around 2026-12-04 02:43-02:45 UTC). A sibling agent process was evidently building another project from the same wallet concurrently. DipPilot balances were re-verified independently after the run: DipVault contract ETH exactly 0.0003, debts 0 on both sides, all loop records exact. Wallet-level balance deltas therefore do not reconcile to DipPilot activity alone."
+}

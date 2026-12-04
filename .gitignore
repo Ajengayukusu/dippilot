@@ -1,0 +1,13 @@
+# Foundry
+cache/
+out/
+
+# Python
+__pycache__/
+*.pyc
+
+# Local QA captures
+qa/
+
+# OS
+.DS_Store

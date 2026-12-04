@@ -1,0 +1,31 @@
+[2026-12-04 02:51:07 UTC] startup: strategy read from chain: trigger_cents=150000 amount_wei=500000000000000 updated_at=1796352413 rationale='Manual demo override: buy amount set above the remaining vault balance to prove the on-chain skip path.'
+[2026-12-04 02:51:08 UTC] CoinGecko ETH/USD 1591.18, 24h change -4.18%, vault balance 0.000060 ETH
+[2026-12-04 02:51:56 UTC] LLM decision via OpenRouter model ~recursive/flint-latest:free: {'action': 'set_strategy', 'trigger_usd': 1511.621, 'buy_amount_eth': 6e-05, 'rationale': 'Set trigger at 95 percent of current price and use the available vault balance for the buy amount.'}
+[2026-12-04 02:51:58 UTC] strategy persisted on-chain: trigger 151162 cents, amount 0.000048 ETH, tx 0x30a5a352520c68c58c190ef1002ef94098a9423352ba4f750d27f2a241e1ba54
+[2026-12-04 02:51:58 UTC] rationale on-chain: Set trigger at 95 percent of current price and use the available vault balance for the buy amount.
+[2026-12-04 02:51:58 UTC] decision record saved to /home/hatch/workspace/reactive-buildathon/dippilot/logs/agent-decide-1796352718.json
+[2026-12-04 02:51:58 UTC] agent process exiting now; enforcement is keeperless from here.
+{
+  "ts": "2026-12-04T02:51:56Z",
+  "price_usd": 1591.18,
+  "change_24h_pct": -4.180685929300213,
+  "source": "llm",
+  "model": "~recursive/flint-latest:free",
+  "previous_onchain_strategy": {
+    "trigger_usd_cents": 150000,
+    "buy_amount_wei": 500000000000000,
+    "updated_at": 1796352413,
+    "rationale": "Manual demo override: buy amount set above the remaining vault balance to prove the on-chain skip path."
+  },
+  "raw_decision": {
+    "action": "set_strategy",
+    "trigger_usd": 1511.621,
+    "buy_amount_eth": 6e-05,
+    "rationale": "Set trigger at 95 percent of current price and use the available vault balance for the buy amount."
+  },
+  "action_taken": "set_strategy",
+  "set_strategy_tx": "0x30a5a352520c68c58c190ef1002ef94098a9423352ba4f750d27f2a241e1ba54",
+  "trigger_usd_cents": 151162,
+  "buy_amount_eth": 4.8e-05,
+  "rationale_onchain": "Set trigger at 95 percent of current price and use the available vault balance for the buy amount."
+}

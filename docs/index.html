@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DipPilot · The AI sets the dip. The chain buys it.</title>
+<meta name="description" content="DipPilot is an AI-guided dip-buying vault on Reactive Network. An LLM writes its dip strategy on-chain; a reactive contract enforces it, even while the agent is offline.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2343284f'/%3E%3Cpath d='M6 9 L13 15 L18 11 L26 21' stroke='%23f6f1e7' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M20 21 L26 21 L26 15' stroke='%23e4572e' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f1e7; --panel:#fffdf6; --ink:#211712; --muted:#6f6156;
+    --line:#ddd2bf; --accent:#e4572e; --plum:#43284f; --green:#2f7d4f;
+    --skip:#a03d2a; --soft:#efe7d5;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;font-size:16px;line-height:1.55}
+  a{color:var(--plum);text-decoration-thickness:1px;text-underline-offset:2px}
+  a:hover{color:var(--accent)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px 56px}
+  .mono{font-family:"DM Mono",monospace;font-size:.86em;word-break:break-all}
+  /* masthead */
+  header{border-bottom:3px double var(--ink);padding:30px 0 18px;margin-bottom:8px}
+  .kicker{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .live{display:inline-flex;align-items:center;gap:7px;color:var(--ink);letter-spacing:.08em}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--green);display:inline-block}
+  .dot.loading{background:var(--accent)}
+  h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(3rem,8vw,5.2rem);line-height:.98;margin:10px 0 4px}
+  h1 .dip{color:var(--accent);font-style:italic}
+  .dek{font-size:1.13rem;max-width:44em;margin:6px 0 2px}
+  .dek b{color:var(--plum)}
+  /* sections */
+  section{padding:26px 0 6px;border-bottom:1px solid var(--line)}
+  .sec-label{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800;margin:0 0 10px}
+  h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.08;margin:0 0 12px}
+  /* standing order */
+  .order{font-family:"Instrument Serif",serif;font-size:clamp(1.65rem,4.4vw,2.6rem);line-height:1.22;margin:2px 0 14px}
+  .order .num{color:var(--accent);white-space:nowrap}
+  blockquote{margin:0 0 6px;padding:14px 18px;background:var(--panel);border-left:4px solid var(--plum);font-size:1.05rem}
+  blockquote .q{font-family:"Instrument Serif",serif;font-style:italic;font-size:1.25rem;line-height:1.35}
+  blockquote .attr{margin-top:8px;font-size:.82rem;color:var(--muted);letter-spacing:.04em}
+  /* chart */
+  .chartbox{background:var(--panel);border:1px solid var(--line);padding:16px 14px 8px}
+  .chartbox .cap{font-size:.82rem;color:var(--muted);margin:6px 2px 4px}
+  svg{width:100%;height:auto;display:block}
+  /* two columns */
+  .cols{display:grid;grid-template-columns:1fr 1.25fr;gap:34px}
+  @media (max-width:820px){.cols{grid-template-columns:1fr}}
+  dl{margin:0}
+  .lrow{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:9px 0;border-bottom:1px dotted var(--line)}
+  .lrow dt{color:var(--muted);font-size:.92rem}
+  .lrow dd{margin:0;font-weight:700;text-align:right}
+  .lrow dd.big{font-family:"Instrument Serif",serif;font-size:1.5rem;font-weight:400}
+  /* history */
+  .hist{list-style:none;margin:0;padding:0}
+  .hist li{padding:11px 0;border-bottom:1px dotted var(--line);display:grid;grid-template-columns:86px 1fr;gap:12px}
+  .badge{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:3px 8px;border-radius:2px;height:fit-content;text-align:center}
+  .bought{background:var(--green);color:#fff}
+  .skipped{background:var(--soft);color:var(--skip);border:1px solid var(--skip)}
+  .hist .main{font-weight:700}
+  .hist .sub{color:var(--muted);font-size:.88rem}
+  .hist .reason{color:var(--skip);font-size:.88rem;font-style:italic}
+  /* loops proof */
+  .loop{padding:13px 0;border-bottom:1px dotted var(--line)}
+  .loop:last-child{border-bottom:none}
+  .loop .t{font-weight:800}
+  .loop .t .lat{color:var(--accent);font-weight:800}
+  .loop .links{font-size:.86rem;color:var(--muted);margin-top:3px;line-height:1.9}
+  /* contracts */
+  .contracts{display:grid;grid-template-columns:1fr 1fr;gap:6px 34px}
+  @media (max-width:820px){.contracts{grid-template-columns:1fr}}
+  .contract{padding:9px 0;border-bottom:1px dotted var(--line)}
+  .contract .n{font-weight:800}
+  .contract .n span{color:var(--muted);font-weight:600;font-size:.85rem}
+  /* controls */
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 2px}
+  .controls input{flex:1;min-width:260px;padding:9px 12px;border:1px solid var(--ink);background:var(--panel);font-family:"DM Mono",monospace;font-size:.85rem;border-radius:2px}
+  .controls button{padding:9px 18px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-family:"Manrope",sans-serif;font-weight:800;letter-spacing:.05em;cursor:pointer;border-radius:2px}
+  .controls button:hover{background:var(--accent);border-color:var(--accent)}
+  .err{display:none;background:#fbe9e2;border:1px solid var(--skip);color:var(--skip);padding:10px 14px;margin:12px 0;font-size:.92rem}
+  footer{padding:20px 0 0;color:var(--muted);font-size:.86rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .loading-note{color:var(--muted);font-style:italic}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">
+      <span>Reactive Omni Buildathon · Track: Reactive Meets AI</span>
+      <span class="live"><span class="dot loading" id="liveDot"></span><span id="liveText">connecting to Base Sepolia</span></span>
+    </div>
+    <h1>Dip<span class="dip">Pilot</span></h1>
+    <p class="dek">An AI agent writes its dip-buying strategy <b>on-chain</b>, rationale included. A reactive contract then enforces that strategy on every posted price, <b>even while the agent is offline</b>. AI decides. Reactive enforces. No keeper.</p>
+    <div class="controls">
+      <input id="userInput" spellcheck="false" value="0x755A0Cc89D400c1A08B2549c0CF8b72792E8864A" aria-label="Vault user address">
+      <button id="loadBtn">Load vault</button>
+    </div>
+    <div class="err" id="errBox"></div>
+  </header>
+
+  <section>
+    <p class="sec-label">The standing order · written by the AI, stored on-chain</p>
+    <p class="order" id="orderText"><span class="loading-note">Reading the strategy from DipVault…</span></p>
+    <blockquote id="quoteBox" style="display:none">
+      <div class="q" id="quoteText"></div>
+      <div class="attr" id="quoteAttr"></div>
+    </blockquote>
+  </section>
+
+  <section>
+    <p class="sec-label">Posted prices against the trigger</p>
+    <div class="chartbox">
+      <div id="chart"><span class="loading-note">Loading price history…</span></div>
+      <p class="cap">Every point is a real <span class="mono">PricePosted</span> event on Base Sepolia, read live from the vault history. The dashed line is the current on-chain trigger. Filled points bought; hollow points were skipped by the vault itself.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="cols">
+      <div>
+        <p class="sec-label">Vault ledger · live</p>
+        <dl>
+          <div class="lrow"><dt>Available balance</dt><dd class="big" id="vBalance">…</dd></div>
+          <div class="lrow"><dt>Recorded dip positions</dt><dd class="big" id="vPosition">…</dd></div>
+          <div class="lrow"><dt>ETH held by the vault contract</dt><dd id="vContract">…</dd></div>
+          <div class="lrow"><dt>Latest posted ETH price</dt><dd id="vLatest">…</dd></div>
+          <div class="lrow"><dt>Price posts so far</dt><dd id="vPosts">…</dd></div>
+          <div class="lrow"><dt>Outcomes recorded</dt><dd id="vCount">…</dd></div>
+        </dl>
+      </div>
+      <div>
+        <p class="sec-label">Purchase history · recorded by the vault</p>
+        <ul class="hist" id="histList"><li><span class="loading-note">Loading history…</span></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="sec-label">Live proof · four full reactive loops</p>
+    <h2>Every loop ran on testnet, end to end.</h2>
+    <div id="loops"></div>
+  </section>
+
+  <section>
+    <p class="sec-label">Contracts · Sourcify exact_match, creation and runtime</p>
+    <div class="contracts" id="contracts"></div>
+  </section>
+
+  <footer>
+    <span>DipPilot by Ajeng Ayu Kusuma Wardani · testnet only (Base Sepolia + Reactive Lasna)</span>
+    <span><a href="https://github.com/Ajengayukusu/dippilot" target="_blank" rel="noopener">Source and full build log on GitHub</a></span>
+  </footer>
+</div>
+
+<script type="importmap">
+{ "imports": { "ethers": "https://cdn.jsdelivr.net/npm/ethers@6.13.4/+esm" } }
+</script>
+<script type="module">
+import { ethers } from "ethers";
+
+const RPC = "https://sepolia.base.org";
+const VAULT = "0xc6F159313b0bDd20a0d3a8FE298c1786CDfab8b6";
+const FEED  = "0x84363681f91b95448F98c5646AbeF8d19888c5Ca";
+const REACTIVE = "0xa47e6C620EF4FAAFb4ec2f0499ca39F682FbF76b";
+const EXECUTOR = "0x0f933ac6b7A43339C7DC5cCf3373C189842dF8E7";
+const SKIP_TOPIC = "0x314caa5d44eb4ac3cf3045ca875f62106521642a01b1ae2ac25a77914bfa88f0";
+
+// The public Base Sepolia RPC caps eth_getLogs at a 200 block range, so the
+// skip reasons are read from Blockscout's raw log index and decoded here.
+async function fetchSkipReasons(user) {
+  try {
+    const topic1 = "0x" + "0".repeat(24) + user.slice(2).toLowerCase();
+    let url = "https://base-sepolia.blockscout.com/api/v2/addresses/" + VAULT + "/logs";
+    const found = [];
+    for (let page = 0; page < 5 && url; page++) {
+      const r = await fetch(url);
+      if (!r.ok) break;
+      const d = await r.json();
+      for (const it of d.items || []) {
+        const topics = it.topics || [];
+        if (topics[0] === SKIP_TOPIC && (topics[1] || "").toLowerCase() === topic1) {
+          const decoded = new ethers.AbiCoder().decode(["uint256", "string"], it.data);
+          found.push({ block: it.block_number, reason: decoded[1] });
+        }
+      }
+      const nxt = d.next_page_params;
+      url = nxt ? "https://base-sepolia.blockscout.com/api/v2/addresses/" + VAULT + "/logs?" +
+        new URLSearchParams(Object.entries(nxt).map(([k, v]) => [k, String(v)])).toString() : null;
+    }
+    return found.sort((a, b) => a.block - b.block).map(f => f.reason);
+  } catch (e) {
+    return [];
+  }
+}
+
+const VAULT_ABI = [
+  { "type": "function", "name": "getStrategy", "stateMutability": "view",
+    "inputs": [{ "name": "user", "type": "address" }],
+    "outputs": [{ "name": "", "type": "tuple", "components": [
+      { "name": "triggerPriceUsdCents", "type": "uint256" },
+      { "name": "buyAmountWei", "type": "uint256" },
+      { "name": "updatedAt", "type": "uint256" },
+      { "name": "rationale", "type": "string" } ] }] },
+  { "type": "function", "name": "balanceOf", "stateMutability": "view",
+    "inputs": [{ "name": "user", "type": "address" }],
+    "outputs": [{ "name": "", "type": "uint256" }] },
+  { "type": "function", "name": "positionOf", "stateMutability": "view",
+    "inputs": [{ "name": "user", "type": "address" }],
+    "outputs": [{ "name": "", "type": "uint256" }] },
+  { "type": "function", "name": "historyCount", "stateMutability": "view",
+    "inputs": [{ "name": "user", "type": "address" }],
+    "outputs": [{ "name": "", "type": "uint256" }] },
+  { "type": "function", "name": "getHistory", "stateMutability": "view",
+    "inputs": [{ "name": "user", "type": "address" }],
+    "outputs": [{ "name": "", "type": "tuple[]", "components": [
+      { "name": "user", "type": "address" },
+      { "name": "priceUsdCents", "type": "uint256" },
+      { "name": "amountWei", "type": "uint256" },
+      { "name": "timestamp", "type": "uint256" },
+      { "name": "dipId", "type": "uint256" },
+      { "name": "bought", "type": "bool" } ] }] },
+  { "type": "event", "name": "PurchaseSkipped", "anonymous": false,
+    "inputs": [
+      { "name": "user", "type": "address", "indexed": true },
+      { "name": "priceUsdCents", "type": "uint256" },
+      { "name": "reason", "type": "string" } ] }
+];
+const FEED_ABI = [
+  "function latestPriceUsdCents() view returns (uint256)",
+  "function latestTimestamp() view returns (uint256)",
+  "function postCount() view returns (uint256)"
+];
+
+const LOOPS = [
+  { name: "Loop A · above the trigger, no buy", outcome: "PurchaseSkipped, reason: price above trigger", latency: "1 s",
+    post: "0x4ea06e6e85cbe4c92aa72d49bc3e98cc23df088a850deffe78531f724021e5ec",
+    react: "0x9b8a920eebe7f5007db966606725cfb6fd12a0ad7143a2eccddf9422b363ba41",
+    cb: "0xd783792ea6e5f880030a27c4fe28bf50f3c7459f749b0784c69fda36a9a07823" },
+  { name: "Loop B · the dip, buy executes", outcome: "PurchaseMade, dip 2, 0.00012 ETH at $1,490.00", latency: "0 s (same block second)",
+    post: "0xb28cfcf0863338a9d4e660909916ea7045ec894345b123fc4b7281f00e56dd47",
+    react: "0xb21dde08d61b68ce4bf9761d040c2c2f1ec3311b33cf451f1de59387038ceba1",
+    cb: "0x3a8e4b02df2098115a135bd49fb488b2042a73001663b102bc9efce2faa10485" },
+  { name: "Loop C · offline enforcement", outcome: "PurchaseMade, dip 3, 0.00012 ETH at $1,475.00, with the agent process fully stopped", latency: "2 s",
+    post: "0xd6bde8083f437da7c7b5aa4745de4f8ee143b1a659a6c87344d715226b09130c",
+    react: "0x074922d47410cbdd8afd03109c5f8c9c6c6cd63749557fa2667659eb42517ed3",
+    cb: "0xbe82f9a5bccfb3f4ae9076ba4ade6d1d655bcb602071e15b5dfbd31abfb8cba1" },
+  { name: "Loop D · balance too small, skipped", outcome: "PurchaseSkipped, reason: insufficient balance", latency: "2 s",
+    post: "0x20238ba9285fe370d8d04e8602915090f748db04a2e552dff9fadf10100e8f71",
+    react: "0xf86b91d6d960d552b6f027ad14f950e5cfe5c57723ac3e8f8ef8ef1ba11600ef016",
+    cb: "0x1897483bf3104162ccab75f190f85cd277722367019b0359bb290b3892465212" }
+];
+
+const CONTRACTS = [
+  { n: "DipVault", net: "Base Sepolia", addr: VAULT, src: "https://repo.sourcify.dev/contracts/full_match/84532/" + VAULT + "/" },
+  { n: "PriceFeed", net: "Base Sepolia", addr: FEED, src: "https://repo.sourcify.dev/contracts/full_match/84532/" + FEED + "/" },
+  { n: "DipPilotReactive", net: "Reactive Lasna", addr: REACTIVE, src: "https://repo.sourcify.dev/contracts/full_match/5318007/" + REACTIVE + "/", scan: "https://lasna.reactscan.net/address/" },
+  { n: "DipExecutor", net: "Base Sepolia", addr: EXECUTOR, src: "https://repo.sourcify.dev/contracts/full_match/84532/" + EXECUTOR + "/" }
+];
+
+const $ = id => document.getElementById(id);
+const usd = cents => "$" + (Number(cents) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const eth = wei => {
+  const s = ethers.formatEther(wei);
+  return (s.includes(".") ? s.replace(/0+$/, "").replace(/\.$/, ".0") : s) + " ETH";
+};
+const when = ts => new Date(Number(ts) * 1000).toUTCString().replace("GMT", "UTC");
+const short = h => h.slice(0, 10) + "…" + h.slice(-4);
+const baseTx = h => "https://base-sepolia.blockscout.com/tx/" + h;
+const lasnaTx = h => "https://lasna.reactscan.net/tx/" + h;
+
+function renderLoops() {
+  $("loops").innerHTML = LOOPS.map(l => `
+    <div class="loop">
+      <div class="t">${l.name} · <span class="lat">latency ${l.latency}</span></div>
+      <div>${l.outcome}</div>
+      <div class="links">
+        Price post <a class="mono" href="${baseTx(l.post)}" target="_blank" rel="noopener">${short(l.post)}</a> ·
+        Reactive <a class="mono" href="${lasnaTx(l.react)}" target="_blank" rel="noopener">${short(l.react)}</a> ·
+        Callback <a class="mono" href="${baseTx(l.cb)}" target="_blank" rel="noopener">${short(l.cb)}</a>
+      </div>
+    </div>`).join("");
+}
+function renderContracts() {
+  $("contracts").innerHTML = CONTRACTS.map(c => {
+    const scan = c.scan || "https://base-sepolia.blockscout.com/address/";
+    return `<div class="contract"><div class="n">${c.n} <span>· ${c.net}</span></div>
+      <a class="mono" href="${scan}${c.addr}" target="_blank" rel="noopener">${c.addr}</a><br>
+      <a href="${c.src}" target="_blank" rel="noopener">Sourcify verified source</a></div>`;
+  }).join("");
+}
+renderLoops();
+renderContracts();
+
+function drawChart(history, triggerCents) {
+  const pts = history.map(h => ({ price: Number(h.priceUsdCents), bought: h.bought, id: Number(h.dipId) }));
+  if (!pts.length) { $("chart").innerHTML = '<span class="loading-note">No price posts recorded for this account yet.</span>'; return; }
+  const W = 980, H = 300, PL = 64, PR = 18, PT = 26, PB = 34;
+  const prices = pts.map(p => p.price).concat([triggerCents]);
+  let lo = Math.min(...prices), hi = Math.max(...prices);
+  const pad = Math.max(2000, (hi - lo) * 0.18); lo -= pad; hi += pad;
+  const x = i => PL + (W - PL - PR) * (pts.length === 1 ? 0.5 : i / (pts.length - 1));
+  const y = v => PT + (H - PT - PB) * (1 - (v - lo) / (hi - lo));
+  const line = pts.map((p, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p.price).toFixed(1)).join(" ");
+  const grid = [0, 0.25, 0.5, 0.75, 1].map(f => {
+    const v = lo + (hi - lo) * f, yy = y(v);
+    return `<line x1="${PL}" y1="${yy}" x2="${W - PR}" y2="${yy}" stroke="#ddd2bf" stroke-dasharray="2 4"/><text x="${PL - 8}" y="${yy + 4}" text-anchor="end" font-size="12" fill="#6f6156" font-family="DM Mono">${usd(Math.round(v))}</text>`;
+  }).join("");
+  const dots = pts.map((p, i) => `
+    <circle cx="${x(i)}" cy="${y(p.price)}" r="7" fill="${p.bought ? "#2f7d4f" : "#fffdf6"}" stroke="${p.bought ? "#2f7d4f" : "#e4572e"}" stroke-width="2.5"/>
+    <text x="${x(i)}" y="${y(p.price) - 14}" text-anchor="${i === pts.length - 1 ? "end" : "middle"}" font-size="13.5" font-weight="700" fill="#211712" font-family="DM Mono">${usd(p.price)}</text>
+    <text x="${x(i)}" y="${H - 10}" text-anchor="middle" font-size="12" fill="#6f6156">dip ${p.id} · ${p.bought ? "bought" : "skipped"}</text>`).join("");
+  $("chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Posted prices against the trigger">
+    ${grid}
+    <line x1="${PL}" y1="${y(triggerCents)}" x2="${W - PR}" y2="${y(triggerCents)}" stroke="#e4572e" stroke-width="2" stroke-dasharray="7 5"/>
+    <text x="${W - PR}" y="${y(triggerCents) - 8}" text-anchor="end" font-size="12.5" fill="#e4572e" font-weight="700">trigger ${usd(triggerCents)}</text>
+    <path d="${line}" fill="none" stroke="#43284f" stroke-width="2.5"/>
+    ${dots}</svg>`;
+}
+
+async function load() {
+  const user = $("userInput").value.trim();
+  const err = $("errBox"); err.style.display = "none";
+  if (!ethers.isAddress(user)) { err.textContent = "That is not a valid address."; err.style.display = "block"; return; }
+  $("liveDot").className = "dot loading"; $("liveText").textContent = "reading Base Sepolia";
+  try {
+    const p = new ethers.JsonRpcProvider(RPC, 84532);
+    const vault = new ethers.Contract(VAULT, VAULT_ABI, p);
+    const feed = new ethers.Contract(FEED, FEED_ABI, p);
+    const [block, sOut, bal, pos, count, hist, latest, latestTs, posts, contractBal, reasons] = await Promise.all([
+      p.getBlockNumber(),
+      vault.getStrategy(user),
+      vault.balanceOf(user),
+      vault.positionOf(user),
+      vault.historyCount(user),
+      vault.getHistory(user),
+      feed.latestPriceUsdCents(),
+      feed.latestTimestamp(),
+      feed.postCount(),
+      p.getBalance(VAULT),
+      fetchSkipReasons(user)
+    ]);
+    const s = (sOut && sOut.triggerPriceUsdCents !== undefined) ? sOut : sOut[0];
+    $("liveDot").className = "dot";
+    $("liveText").textContent = "live · Base Sepolia block " + block.toLocaleString("en-US");
+
+    const trigger = Number(s.triggerPriceUsdCents);
+    if (trigger > 0) {
+      $("orderText").innerHTML = `Buy <span class="num">${eth(s.buyAmountWei)}</span> whenever ETH/USD is posted at or below <span class="num">${usd(trigger)}</span>.`;
+      $("quoteText").textContent = "“" + s.rationale + "”";
+      $("quoteAttr").textContent = "The AI's rationale, stored in DipVault · strategy updated " + when(s.updatedAt);
+      $("quoteBox").style.display = "block";
+    } else {
+      $("orderText").textContent = "No active strategy stored for this account.";
+      $("quoteBox").style.display = "none";
+    }
+
+    $("vBalance").textContent = eth(bal);
+    $("vPosition").textContent = eth(pos);
+    $("vContract").textContent = eth(contractBal);
+    $("vLatest").textContent = usd(latest) + " · " + when(latestTs);
+    $("vPosts").textContent = posts.toString();
+    $("vCount").textContent = count.toString() + " (" + hist.filter(h => h.bought).length + " bought, " + hist.filter(h => !h.bought).length + " skipped)";
+
+    let skipIdx = 0;
+    const annotated = hist.map(h => ({ h, reason: h.bought ? "" : (reasons[skipIdx++] || "") }));
+    const rows = annotated.reverse().map(({ h, reason }) => {
+      return `<li>
+        <span class="badge ${h.bought ? "bought" : "skipped"}">${h.bought ? "Bought" : "Skipped"}</span>
+        <div>
+          <div class="main">Dip ${h.dipId} · ${usd(h.priceUsdCents)} · ${eth(h.amountWei)}${h.bought ? " recorded as a dip position" : " not bought"}</div>
+          <div class="sub">${when(h.timestamp)}</div>
+          ${reason ? `<div class="reason">Reason recorded on-chain: ${reason}</div>` : ""}
+        </div></li>`;
+    }).join("");
+    $("histList").innerHTML = rows || '<li><span class="loading-note">No outcomes recorded for this account yet.</span></li>';
+
+    drawChart(hist, trigger);
+  } catch (e) {
+    $("liveDot").className = "dot loading";
+    $("liveText").textContent = "connection problem";
+    err.textContent = "Could not read the chain just now: " + (e.shortMessage || e.message || e);
+    err.style.display = "block";
+  }
+}
+$("loadBtn").addEventListener("click", load);
+load();
+</script>
+</body>
+</html>

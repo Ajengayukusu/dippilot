@@ -1,0 +1,96 @@
+[
+  {
+    "outcome": "PurchaseSkipped",
+    "price_post_tx": "0x4ea06e6e85cbe4c92aa72d49bc3e98cc23df088a850deffe78531f724021e5ec",
+    "price_post_block": 67151969,
+    "price_post_timestamp": 1796352262,
+    "reactive": {
+      "tx": "0x9b8a920eebe7f5007db966606725cfb6fd12a0ad7143a2eccddf9422b363ba41",
+      "block": 9900993,
+      "timestamp": 1796352261
+    },
+    "callback_tx": "0xd783792ea6e5f880030a27c4fe28bf50f3c7459f749b0784c69fda36a9a07823",
+    "callback_block": 67151973,
+    "callback_timestamp": 1796352263,
+    "latency_seconds_block_ts": 1,
+    "event_args": {
+      "user": "0x755A0Cc89D400c1A08B2549c0CF8b72792E8864A",
+      "priceUsdCents": "156000",
+      "reason": "price above trigger"
+    },
+    "label": "Loop A",
+    "posted_price_cents": 156000,
+    "recorded_at": "2026-12-04T02:44:36Z"
+  },
+  {
+    "outcome": "PurchaseMade",
+    "price_post_tx": "0xb28cfcf0863338a9d4e660909916ea7045ec894345b123fc4b7281f00e56dd47",
+    "price_post_block": 67152241,
+    "price_post_timestamp": 1796352317,
+    "reactive": {
+      "tx": "0xb21dde08d61b68ce4bf9761d040c2c2f1ec3311b33cf451f1de59387038ceba1",
+      "block": 9901044,
+      "timestamp": 1796352316
+    },
+    "callback_tx": "0x3a8e4b02df2098115a135bd49fb488b2042a73001663b102bc9efce2faa10485",
+    "callback_block": 67152245,
+    "callback_timestamp": 1796352317,
+    "latency_seconds_block_ts": 0,
+    "event_args": {
+      "user": "0x755A0Cc89D400c1A08B2549c0CF8b72792E8864A",
+      "priceUsdCents": "149000",
+      "amountWei": "120000000000000",
+      "dipId": "2"
+    },
+    "label": "Loop B",
+    "posted_price_cents": 149000,
+    "recorded_at": "2026-12-04T02:45:30Z"
+  },
+  {
+    "outcome": "PurchaseMade",
+    "price_post_tx": "0xd6bde8083f437da7c7b5aa4745de4f8ee143b1a659a6c87344d715226b09130c",
+    "price_post_block": 67152621,
+    "price_post_timestamp": 1796352393,
+    "reactive": {
+      "tx": "0x074922d47410cbdd8afd03109c5f8c9c6c6cd63749557fa2667659eb42517ed3",
+      "block": 9901114,
+      "timestamp": 1796352393
+    },
+    "callback_tx": "0xbe82f9a5bccfb3f4ae9076ba4ade6d1d655bcb602071e15b5dfbd31abfb8cba1",
+    "callback_block": 67152633,
+    "callback_timestamp": 1796352395,
+    "latency_seconds_block_ts": 2,
+    "event_args": {
+      "user": "0x755A0Cc89D400c1A08B2549c0CF8b72792E8864A",
+      "priceUsdCents": "147500",
+      "amountWei": "120000000000000",
+      "dipId": "3"
+    },
+    "label": "Loop C",
+    "posted_price_cents": 147500,
+    "recorded_at": "2026-12-04T02:46:46Z"
+  },
+  {
+    "outcome": "PurchaseSkipped",
+    "price_post_tx": "0x20238ba9285fe370d8d04e8602915090f748db04a2e552dff9fadf10100e8f71",
+    "price_post_block": 67152747,
+    "price_post_timestamp": 1796352418,
+    "reactive": {
+      "tx": "0xf86b91d6d960d552b6f027ad14f950e5cfe5c57723ac3e8f8ef1ba11600ef016",
+      "block": 9901137,
+      "timestamp": 1796352419
+    },
+    "callback_tx": "0x1897483bf3104162ccab75f190f85cd277722367019b0359bb290b3892465212",
+    "callback_block": 67152760,
+    "callback_timestamp": 1796352420,
+    "latency_seconds_block_ts": 2,
+    "event_args": {
+      "user": "0x755A0Cc89D400c1A08B2549c0CF8b72792E8864A",
+      "priceUsdCents": "148000",
+      "reason": "insufficient balance"
+    },
+    "label": "Loop D",
+    "posted_price_cents": 148000,
+    "recorded_at": "2026-12-04T02:47:11Z"
+  }
+]
