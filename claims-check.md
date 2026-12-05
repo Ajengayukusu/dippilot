@@ -45,6 +45,25 @@ before publication; they are listed at the bottom as evidence the check ran.
 | Reactive debt 0 on both sides; reactive coverage 0.0242028 lREACT; executor reserves 0.0000434979176 ETH | fresh on-chain read, Phase 2 (scripts/final_state.py) |
 | Final vault state: balance 0.00006 ETH, position 0.00024 ETH, contract holds 0.0003 ETH, feed latest 148000, 4 posts | fresh on-chain read, Phase 2 (scripts/final_state.py) |
 
+## Loop E (5 Dec 2026, all values from logs/loop_e_result.json)
+
+Loop E was run a day after the first four loops to answer the one staging
+critique the demo numbers invited: this time the posted price is the live
+market price, fetched and posted as-is. The section supersedes the two
+Phase 2 final-state rows above (coverage and vault state) wherever they
+differ.
+
+| Claim | Source |
+|---|---|
+| CoinGecko live price $1,402.94, 24h change -10.68 percent, fetched 2026-12-05T06:42:07Z | loop_e_result.json, coingecko: price_usd 1402.94, change_24h_pct -10.682866308827863, fetched_at 2026-12-05T06:42:07Z |
+| Price posted exactly as fetched: 140294 cents | loop_e_result.json, posted_price_cents 140294; event_args priceUsdCents "140294" |
+| Loop E: PurchaseMade, dip 5, 0.000048 ETH, latency 1 s | loop_e_result.json: outcome PurchaseMade, event_args (dipId "5", amountWei "48000000000000"), latency_seconds_block_ts 1 (post timestamp 1796452934, callback timestamp 1796452935) |
+| Loop E hashes: post 0x078dba8cc9c60cfd1b76338b752d3837d80677ae06a755c19300cd77ecd3bcb0, reactive 0xc149e01bced2dc08adc91f166e0563e546215c76522e0ab6a6f80e3483072aa1, callback 0x92a91a3b03a8dd5b41e1fcee18b524491e283b02417424dccac95d4a89038403 | loop_e_result.json: price_post_tx, reactive.tx, callback_tx |
+| Strategy unchanged by Loop E (trigger 151162 cents, amount 0.000048 ETH, run 3 rationale, updated_at 1796352719) | loop_e_result.json, final_state.strategy |
+| New final vault state: balance 0.000012 ETH, position 0.000288 ETH, contract holds 0.0003 ETH, 5 history records, feed latest 140294, 5 posts | loop_e_result.json, final_state: vault_balance_eth 1.2e-05, vault_position_eth 0.000288, vault_contract_eth 0.0003, history_count 5, feed_posts 5, feed_latest_price_cents 140294 |
+| Reactive debt 0 on both sides; reactive coverage 0.0115035 lREACT; executor reserves 0.0000418315694 ETH | loop_e_result.json, final_state: reactive_debt_wei 0, executor_debt_wei 0, reactive_coverage_lreact 0.0115035 (reserves 0.0065035 plus balance 0.005), executor_reserves_eth 4.18315694e-05 |
+| Loop E wording identical in README.md, buidl-texts.md, docs/index.html, video/youtube-description.txt | string comparison of the three hashes and the figures 140294, $1,402.94, 0.000288, 0.000012 across all four files after the update |
+
 ## Dashboard (docs/index.html)
 
 | Claim | Source |

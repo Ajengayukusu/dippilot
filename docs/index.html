@@ -140,7 +140,7 @@
   </section>
 
   <section>
-    <p class="sec-label">Live proof · four full reactive loops</p>
+    <p class="sec-label">Live proof · five full reactive loops</p>
     <h2>Every loop ran on testnet, end to end.</h2>
     <div id="loops"></div>
   </section>
@@ -251,7 +251,11 @@ const LOOPS = [
   { name: "Loop D · balance too small, skipped", outcome: "PurchaseSkipped, reason: insufficient balance", latency: "2 s",
     post: "0x20238ba9285fe370d8d04e8602915090f748db04a2e552dff9fadf10100e8f71",
     react: "0xf86b91d6d960d552b6f027ad14f950e5cfe5c57723ac3e8f8ef1ba11600ef016",
-    cb: "0x1897483bf3104162ccab75f190f85cd277722367019b0359bb290b3892465212" }
+    cb: "0x1897483bf3104162ccab75f190f85cd277722367019b0359bb290b3892465212" },
+  { name: "Loop E · the real market price, buy executes", outcome: "PurchaseMade, dip 5, 0.000048 ETH at $1,402.94, the live CoinGecko price posted exactly as fetched on 5 Dec 2026", latency: "1 s",
+    post: "0x078dba8cc9c60cfd1b76338b752d3837d80677ae06a755c19300cd77ecd3bcb0",
+    react: "0xc149e01bced2dc08adc91f166e0563e546215c76522e0ab6a6f80e3483072aa1",
+    cb: "0x92a91a3b03a8dd5b41e1fcee18b524491e283b02417424dccac95d4a89038403" }
 ];
 
 const CONTRACTS = [

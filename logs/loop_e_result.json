@@ -1,0 +1,95 @@
+{
+  "outcome": "PurchaseMade",
+  "price_post_tx": "0x078dba8cc9c60cfd1b76338b752d3837d80677ae06a755c19300cd77ecd3bcb0",
+  "price_post_block": 67655326,
+  "price_post_timestamp": 1796452934,
+  "reactive": {
+    "tx": "0xc149e01bced2dc08adc91f166e0563e546215c76522e0ab6a6f80e3483072aa1",
+    "block": 9993695,
+    "timestamp": 1796452934
+  },
+  "callback_tx": "0x92a91a3b03a8dd5b41e1fcee18b524491e283b02417424dccac95d4a89038403",
+  "callback_block": 67655335,
+  "callback_timestamp": 1796452935,
+  "latency_seconds_block_ts": 1,
+  "event_args": {
+    "user": "0x755A0Cc89D400c1A08B2549c0CF8b72792E8864A",
+    "priceUsdCents": "140294",
+    "amountWei": "48000000000000",
+    "dipId": "5"
+  },
+  "label": "Loop E",
+  "posted_price_cents": 140294,
+  "coingecko": {
+    "source": "https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd&include_24hr_change=true",
+    "price_usd": 1402.94,
+    "change_24h_pct": -10.682866308827863,
+    "fetched_at": "2026-12-05T06:42:07Z",
+    "fetched_at_unix": 1796452927,
+    "posted_price_cents": 140294
+  },
+  "recorded_at": "2026-12-05T06:42:32Z",
+  "topups": [],
+  "final_state": {
+    "vault_balance_eth": 1.2e-05,
+    "vault_position_eth": 0.000288,
+    "vault_contract_eth": 0.0003,
+    "strategy": {
+      "trigger_usd_cents": 151162,
+      "buy_amount_eth": 4.8e-05,
+      "updated_at": 1796352719,
+      "rationale": "Set trigger at 95 percent of current price and use the available vault balance for the buy amount."
+    },
+    "history": [
+      {
+        "user": "0x755A0Cc89D400c1A08B2549c0CF8b72792E8864A",
+        "price_usd_cents": 156000,
+        "amount_eth": 0.00012,
+        "timestamp": 1796352263,
+        "dip_id": 1,
+        "bought": false
+      },
+      {
+        "user": "0x755A0Cc89D400c1A08B2549c0CF8b72792E8864A",
+        "price_usd_cents": 149000,
+        "amount_eth": 0.00012,
+        "timestamp": 1796352317,
+        "dip_id": 2,
+        "bought": true
+      },
+      {
+        "user": "0x755A0Cc89D400c1A08B2549c0CF8b72792E8864A",
+        "price_usd_cents": 147500,
+        "amount_eth": 0.00012,
+        "timestamp": 1796352395,
+        "dip_id": 3,
+        "bought": true
+      },
+      {
+        "user": "0x755A0Cc89D400c1A08B2549c0CF8b72792E8864A",
+        "price_usd_cents": 148000,
+        "amount_eth": 0.0005,
+        "timestamp": 1796352420,
+        "dip_id": 4,
+        "bought": false
+      },
+      {
+        "user": "0x755A0Cc89D400c1A08B2549c0CF8b72792E8864A",
+        "price_usd_cents": 140294,
+        "amount_eth": 4.8e-05,
+        "timestamp": 1796452935,
+        "dip_id": 5,
+        "bought": true
+      }
+    ],
+    "history_count": 5,
+    "feed_latest_price_cents": 140294,
+    "feed_posts": 5,
+    "reactive_debt_wei": 0,
+    "reactive_reserves_lreact": 0.0065035,
+    "reactive_balance_lreact": 0.005,
+    "reactive_coverage_lreact": 0.0115035,
+    "executor_debt_wei": 0,
+    "executor_reserves_eth": 4.18315694e-05
+  }
+}

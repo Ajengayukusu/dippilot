@@ -90,7 +90,7 @@ Callback proxy (Base Sepolia): 0x476F44b11F5C942c58f4c8E3d0300E5710743585.
 Reactive system contract (Lasna): 0x8888888888888888888888888888888888888888.
 Built with reactive-lib-omni v0.1.0 (Reactive Network), Solidity 0.8.29.
 
-## Live proof: four full reactive loops
+## Live proof: five full reactive loops
 
 Latency is measured in block timestamps between the price post and the
 callback on Base Sepolia. The demo account deposited 0.0003 ETH into the
@@ -149,10 +149,25 @@ buy still executed.
   strategy asked for 0.0005 ETH against a remaining balance of
   0.00006 ETH).
 
-Vault state after the loops, re-read from the chain: 4 records, 2 bought
-(0.00012 ETH each), 2 skipped, available balance 0.00006 ETH, recorded
-dip positions 0.00024 ETH, vault contract balance exactly 0.0003 ETH,
-debt 0 on both the reactive and the executor side.
+### Loop E · the real market price, buy executes · latency 1 s
+
+Added 5 Dec 2026. This time the posted price is not a chosen demo
+number: the live ETH price was fetched from CoinGecko at 06:42:07 UTC
+($1,402.94, 24h change -10.68 percent) and posted exactly as fetched,
+140294 cents, under the standing $1,511.62 trigger set by run 3. The
+chain enforced the stored strategy at the real market price. The full
+record is in `logs/loop_e_result.json`.
+
+- Price post ($1,402.94): 0x078dba8cc9c60cfd1b76338b752d3837d80677ae06a755c19300cd77ecd3bcb0
+- Reactive (Lasna): 0xc149e01bced2dc08adc91f166e0563e546215c76522e0ab6a6f80e3483072aa1
+- Callback: 0x92a91a3b03a8dd5b41e1fcee18b524491e283b02417424dccac95d4a89038403
+- Outcome: `PurchaseMade`, dip 5, 0.000048 ETH recorded at $1,402.94.
+
+Vault state after the loops, re-read from the chain: 5 records, 3 bought
+(0.00012 ETH each in Loops B and C, 0.000048 ETH in Loop E), 2 skipped,
+available balance 0.000012 ETH, recorded dip positions 0.000288 ETH,
+vault contract balance exactly 0.0003 ETH, debt 0 on both the reactive
+and the executor side.
 
 ## Dashboard
 
